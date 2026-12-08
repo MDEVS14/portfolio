@@ -53,6 +53,7 @@ export const portfolioData = {
   location: "Jaipur, India",
   email: "manvendrasingh14.dev@gmail.com",
   youtubeChannelUrl: "https://www.youtube.com/@Manvendra.Singh-Dev",
+  blogUrl: "https://linktr.ee/manvendrasingh14.dev",
   avatar: "/highresme.jpeg",
   aboutBullets: [
     " Community at heart. I love building developer communities and making cloud accessible and hands-on — especially for students and early learners.",
@@ -64,7 +65,7 @@ export const portfolioData = {
   socials: [
     {
       label: "GitHub",
-      href: "https://github.com/manvendra1406",
+      href: "https://github.com/MDEVS14",
       icon: "github" as const,
     },
     {
@@ -72,16 +73,25 @@ export const portfolioData = {
       href: "https://www.linkedin.com/in/manvendra-singh%F0%9F%A5%91-509836222/",
       icon: "linkedin" as const,
     },
+    
     {
-      label: "Email",
-      href: "mailto:manvendrasingh14.dev@gmail.com",
-      icon: "mail" as const,
+      label: "YouTube",
+      href: "https://www.youtube.com/@Manvendra.Singh-Dev",
+      icon: "youtube" as const,
     },
     {
-      label: "Speaking & Workshops",
-      href: "/speaking",
-      icon: "mic" as const,
+      label: "X",
+      href: "https://x.com/Manvendra_1406",
+      icon: "x" as const,
     },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/manvendra.singh.dev/",
+      icon: "instagram" as const,
+    },
+
+
+
   ],
   projects: [
     {
