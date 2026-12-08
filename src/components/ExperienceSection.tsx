@@ -39,29 +39,44 @@ export function ExperienceSection() {
 
   useEffect(() => {
     let rafId = 0;
+    let current = 0;
+    let target = 0;
 
-    const updateProgress = () => {
+    const computeTarget = () => {
       const container = containerRef.current;
-      if (!container) return;
+      if (!container) return 0;
 
       const rect = container.getBoundingClientRect();
-      const viewportTrigger = window.innerHeight * 0.6;
+      const viewportTrigger = window.innerHeight * 0.62;
       const total = rect.height;
       const passed = viewportTrigger - rect.top;
-      const ratio = total > 0 ? Math.min(1, Math.max(0, passed / total)) : 0;
+      return total > 0 ? Math.min(1, Math.max(0, passed / total)) : 0;
+    };
 
-      setScrollProgress(ratio);
+    const tick = () => {
+      const diff = target - current;
+      if (Math.abs(diff) < 0.001) {
+        current = target;
+        setScrollProgress(current);
+        rafId = 0;
+        return;
+      }
+      current += diff * 0.12;
+      setScrollProgress(current);
+      rafId = window.requestAnimationFrame(tick);
     };
 
     const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        updateProgress();
-      });
+      target = computeTarget();
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
-    updateProgress();
+    target = computeTarget();
+    current = target;
+    setScrollProgress(current);
+
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
 
@@ -77,8 +92,8 @@ export function ExperienceSection() {
   return (
     <section>
       <SectionHeader title="Experience" />
-      <div className="screen-line-after border-x border-edge p-4">
-        <div ref={containerRef} className="relative w-full space-y-8 font-sans">
+      <div className="screen-line-after border-x border-edge p-5 sm:p-6">
+        <div ref={containerRef} className="relative w-full space-y-12 font-sans">
           {/* Static background timeline track */}
           <div
             aria-hidden="true"
@@ -88,13 +103,13 @@ export function ExperienceSection() {
           {/* Scroll-driven animated progress line */}
           <div
             aria-hidden="true"
-            className="absolute top-2 bottom-2 left-[8px] w-px origin-top bg-gradient-to-b from-sky-500 via-emerald-500 to-sky-500 transition-transform duration-75 ease-out md:left-[32px]"
+            className="absolute top-2 bottom-2 left-[8px] w-px origin-top bg-black will-change-transform md:left-[32px] dark:bg-white"
             style={{ transform: `scaleY(${scrollProgress})` }}
           />
 
           {portfolioData.experiences.map((exp, idx) => {
             const threshold = totalCount > 1 ? idx / totalCount : 0;
-            const nodeActive = scrollProgress >= threshold + 0.05;
+            const nodeActive = scrollProgress >= threshold + 0.04;
             const isVisible = visibleItems[idx];
 
             return (
@@ -104,25 +119,25 @@ export function ExperienceSection() {
                   itemRefs.current[idx] = el;
                 }}
                 data-index={idx}
-                className={`relative flex flex-col gap-3 transition-all duration-500 ease-out md:flex-row md:gap-8 ${
+                className={`relative flex flex-col gap-3 transition-all duration-700 ease-out md:flex-row md:gap-8 ${
                   isVisible
                     ? "translate-y-0 opacity-100"
                     : "translate-y-4 opacity-0"
                 }`}
-                style={{ transitionDelay: `${idx * 75}ms` }}
+                style={{ transitionDelay: `${Math.min(idx, 3) * 60}ms` }}
               >
                 <div className="flex items-center gap-3 md:w-[35%] md:shrink-0 md:items-start">
                   <span
-                    className={`relative z-10 mt-1 ml-[1px] flex size-[15px] shrink-0 items-center justify-center rounded-full border bg-background transition-all duration-300 md:ml-[25px] ${
+                    className={`relative z-10 mt-1 ml-[1px] flex size-[15px] shrink-0 items-center justify-center rounded-full border bg-background transition-all duration-500 ease-out md:ml-[25px] ${
                       nodeActive
-                        ? "scale-110 border-sky-500 shadow-[0_0_10px_rgba(0,165,239,0.45)]"
+                        ? "scale-110 border-black shadow-[0_0_8px_rgba(0,0,0,0.22)] dark:border-white dark:shadow-[0_0_10px_rgba(255,255,255,0.4)]"
                         : "border-zinc-300 dark:border-zinc-600"
                     }`}
                   >
                     <span
-                      className={`size-1.5 rounded-full transition-colors duration-300 ${
+                      className={`size-1.5 rounded-full transition-colors duration-500 ease-out ${
                         nodeActive
-                          ? "bg-sky-500"
+                          ? "bg-black dark:bg-white"
                           : "bg-zinc-400 dark:bg-zinc-500"
                       }`}
                     />
@@ -132,12 +147,12 @@ export function ExperienceSection() {
                   </h3>
                 </div>
 
-                <div className="flex-1 space-y-2 pl-7 md:pl-0">
+                <div className="flex-1 space-y-2.5 pl-7 md:pl-0">
                   <h4 className="font-medium text-foreground">{exp.role}</h4>
                   <p className="font-mono text-xs text-muted-foreground">
                     {exp.period}
                   </p>
-                  <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed text-muted-foreground">
+                  <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-muted-foreground">
                     {exp.bullets.map((bullet, bIdx) => (
                       <li key={bIdx}>{bullet}</li>
                     ))}

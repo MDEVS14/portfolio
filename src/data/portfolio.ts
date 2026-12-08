@@ -37,6 +37,14 @@ export interface EducationItem {
   meta: string;
 }
 
+export interface CertificationItem {
+  name: string;
+  issuer: string;
+  status: string;
+  meta: string;
+  credentialUrl?: string;
+}
+
 export interface SpeakingEvent {
   title: string;
   date: string;
@@ -180,36 +188,73 @@ export const portfolioData = {
   ] satisfies VideoItem[],
   experiences: [
     {
-      company: "AWS Student Builder Group",
-      role: "Group Leader",
+      company: "Rel-In-Dev",
+      role: "Founder & Host",
+      period: "Remote | 09.2025 — Present",
+      bullets: [
+        "Founded a community-driven platform building genuine connections within the developer ecosystem through conversations with developers and DevRel professionals.",
+        "Write blogs and create resources addressing overlooked topics in tech, including developer mental health, sustainable productivity, and real-world journeys beyond code.",
+      ],
+      tags: ["DevRel", "Public Speaking", "Community", "Content Creation"],
+    },
+    
+    {
+      company: "Amazon Web Services (AWS)",
+      role: "AWS Student Builder Campus Leader (SBCL)",
+      period: "Jaipur, India (Hybrid) | 04.2026 — 05.2026",
+      bullets: [
+        "Drove community-driven marketing campaighn on cloud adoption and developer engagement across campus.",
+        "Designed and executed workshops, mini-pitches, and content campaigns helping students explore AWS, AWS Builder Center, and real-world cloud skills.",
+      ],
+      tags: ["AWS Builder Center", "Cloud Adoption", "Developer Engagement", "Developer Marketing"],
+    },
+
+    {
+      company: "AWS Student Builder Group - JECRC",
+      role: "Student Builder Group Leader",
       period: "Jaipur, India | 03.2025 — 05.2026",
       bullets: [
-        "Grew a student developer community to 2,300+ members across Cloud, DevOps, and AI.",
-        "Led 15+ technical events, hosted 9 technical sessions, and moderated 2 panel discussions with a 15-member core team and 20 volunteers.",
-        "Led an AWS Student Builder Group event recognized among the Top 10 events globally and recognized by AWS Global Product Marketing Leader Lindsey Erlick at global SBGL meetings.",
+        "Scaled AWS Student Builder Group from 0 members to 2,500+ developers while managing a 15-member core team and 20 volunteers.",
+        "Organized 15+ technical events, hosted 9 technical talks, and moderated 2 panel discussions, reaching over 500+ attendees",
+        "Led the Road to AWS Community Day Rajasthan campaign across 4 campuses, engaging 500+ students through technical outreach.",
       ],
-      tags: ["AWS", "DevOps", "AI", "Community Leadership"],
+      tags: ["AWS", "Community Growth", "Leadership"],
     },
+
     {
-      company: "AWS Student Builder",
-      role: "Campus Leader",
-      period: "Jaipur, India | 04.2026",
+      company: "Independent",
+      role: "Technical Content Writer",
+      period: "Remote | 04.2024 — Present",
       bullets: [
-        "Published educational cloud and AI content across AWS Builder Center, LinkedIn, and Instagram.",
-        "Drove 300+ AWS Builder Center registrations through campus outreach, tabling events, mini-pitches, and class announcements.",
+        "Authored 20+ technical articles across cloud computing, Kubernetes, DevOps, and Developer Relations, published on Rel-in-Dev, AWS Cloud Club Blog, and Hashnode.",
+        "Wrote hands-on implementation guides (CI/CD pipelines, Kubernetes fundamentals, AWS infrastructure, NGINX deployment) alongside DevRel pieces on CFP strategy and technical speaking.",
+        "Built a consistent writing practice simplifying complex infrastructure concepts into beginner-friendly tutorials for students navigating cloud careers.",
       ],
-      tags: ["AWS Builder Center", "Technical Content", "Campus Outreach"],
+      tags: ["Technical Writing", "Community", "Cloud", "DevOps"],
     },
+
     {
-      company: "AWS Community Day Rajasthan 2026",
-      role: "Conference Co-Organizer",
-      period: "Jaipur, India | 11.2025 — 03.2026",
+      company: "AWS User Group Jaipur",
+      role: "Community Co-Organizer — AWS Community Day Rajasthan 2026",
+      period: "Jaipur, India | 11.2025 — 02.2026",
       bullets: [
-        "Co-organized a regional AWS conference for 480+ attendees and 12 speakers alongside AWS User Group Jaipur and 3+ developer communities.",
-        "Supported event communications, partner coordination, and on-ground execution with 10–12 volunteers.",
+        "Co-organized AWS Community Day Rajasthan 2026—a joint initiative between AWS student builder group and AWS User Groups—bringing together 500+ registered developers and students.",
+        "Coordinated with fellow AWS Student builder Group Leader (Drishan Gupta) and AWS User Group leadership on event planning, vendor coordination, budget tracking, and sponsorship execution.",
       ],
-      tags: ["Conference Ops", "AWS User Group", "Partner Coordination"],
+      tags: ["Community Growth", "Conference Management", "AWS", "Large Scale Event "],
     },
+
+    {
+      company: "Isolatox Marketing",
+      role: "Advertising Manager",
+      period: "Remote | 05.2023 — 08.2024",
+      bullets: [
+        "Managed B2B digital advertising campaigns for global clients, driving 40k+ monthly figures.",
+      ],
+      tags: ["B2B Marketing", "Brand Advertising", "Campaign Management"],
+    },
+
+
   ] satisfies ExperienceItem[],
   skillGroups: [
     {
@@ -248,13 +293,15 @@ export const portfolioData = {
       status: "Expected 2027",
       meta: "Jaipur, India",
     },
+  ] satisfies EducationItem[],
+  certifications: [
     {
-      institution: "Amazon Web Services (AWS)",
-      credential: "AWS Certified Cloud Practitioner (CLF-C02)",
+      name: "AWS Certified Cloud Practitioner (CLF-C02)",
+      issuer: "Amazon Web Services (AWS)",
       status: "Certified",
       meta: "Cloud Infrastructure & AWS Fundamentals",
     },
-  ] satisfies EducationItem[],
+  ] as CertificationItem[],
   quote: {
     text: "The best way to predict the future is to build it.",
     author: "ALAN KAY",

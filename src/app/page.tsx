@@ -1,4 +1,5 @@
 import { AboutSection } from "@/components/AboutSection";
+import { CertificationsSection } from "@/components/CertificationsSection";
 import { EducationSection } from "@/components/EducationSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { HatchedSpacer } from "@/components/HatchedSpacer";
@@ -24,6 +25,8 @@ export default function Home() {
       <SkillsSection />
       <HatchedSpacer />
       <EducationSection />
+      <HatchedSpacer />
+      <CertificationsSection />
       <HatchedSpacer />
       <QuoteSection />
       <HatchedSpacer />
