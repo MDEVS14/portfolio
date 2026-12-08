@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { portfolioData, type VideoItem } from "@/data/portfolio";
-import { PlayIcon } from "./icons";
+import { ExternalLinkIcon, YoutubeIcon } from "./icons";
 import { SectionHeader } from "./SectionHeader";
 
 function VideoCardBody({ video }: { video: VideoItem }) {
@@ -31,7 +31,7 @@ function VideoCardBody({ video }: { video: VideoItem }) {
         ))}
       </div>
       <div className="mt-1 flex items-center justify-center gap-2 border-t border-dashed border-edge pt-2 text-sm text-muted-foreground transition-colors group-hover/card:text-foreground">
-        <PlayIcon />
+        <YoutubeIcon />
         <span>{video.ctaLabel}</span>
       </div>
     </>
@@ -64,6 +64,19 @@ export function VideosSection() {
               </Link>
             )
           )}
+        </div>
+
+        <div className="mt-4 flex justify-center">
+          <a
+            href={portfolioData.youtubeChannelUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-dashed border-edge bg-background/50 px-4 py-2 font-mono text-sm text-muted-foreground shadow-xs transition-all hover:bg-zinc-50 hover:text-foreground dark:hover:bg-zinc-900/50"
+          >
+            <YoutubeIcon />
+            <span>Watch More</span>
+            <ExternalLinkIcon />
+          </a>
         </div>
       </div>
     </section>

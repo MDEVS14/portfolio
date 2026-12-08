@@ -52,6 +52,7 @@ export const portfolioData = {
   availability: "Open to opportunities",
   location: "Jaipur, India",
   email: "manvendrasingh14.dev@gmail.com",
+  youtubeChannelUrl: "https://www.youtube.com/@Manvendra.Singh-Dev",
   avatar: "/highresme.jpeg",
   aboutBullets: [
     " Community at heart. I love building developer communities and making cloud accessible and hands-on — especially for students and early learners.",
@@ -84,7 +85,7 @@ export const portfolioData = {
   ],
   projects: [
     {
-      title: "AI Blog Writing Crew",
+      title: "project 1 ",
       description:
         "Multi-agent editorial pipeline with four specialized agents for research, blog drafting, editorial refinement, and social content generation—streamed via a FastAPI SSE backend and Next.js web studio.",
       image: "/covers/ai-blog-crew.svg",
@@ -99,6 +100,22 @@ export const portfolioData = {
       tags: ["Python", "LangChain", "ChromaDB", "Hugging Face", "Groq", "Gradio"],
       githubUrl:
         "https://github.com/manvendra1406/conversational-rag-knowledge-assistant",
+    },
+    {
+      title: "project 2 rew",
+      description:
+        "Multi-agent editorial pipeline with four specialized agents for research, blog drafting, editorial refinement, and social content generation—streamed via a FastAPI SSE backend and Next.js web studio.",
+      image: "/covers/ai-blog-crew.svg",
+      tags: ["CrewAI", "FastAPI", "Next.js", "Groq", "SSE"],
+      githubUrl: "https://github.com/MDEVS14/AI-Blog-Writing-Crew",
+    },
+    {
+      title: "AI Blog Writing Crew",
+      description:
+        "Multi-agent editorial pipeline with four specialized agents for research, blog drafting, editorial refinement, and social content generation—streamed via a FastAPI SSE backend and Next.js web studio.",
+      image: "/covers/ai-blog-crew.svg",
+      tags: ["CrewAI", "FastAPI", "Next.js", "Groq", "SSE"],
+      githubUrl: "https://github.com/MDEVS14/AI-Blog-Writing-Crew",
     },
   ] as ProjectItem[],
   
