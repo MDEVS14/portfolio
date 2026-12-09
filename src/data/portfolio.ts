@@ -424,52 +424,68 @@ export const portfolioData = {
     "Talks, live technical demos, and regional AWS community events I've led and co-organized — helping builders ship cloud and AI applications.",
   speakingEvents: [
     {
-      title: "Builder Club Pune",
-      date: "Technical Session",
+      title: "OpenAI Talk: From Prototype to Product",
+      date: "09-Dec-2026",
       description:
-        "Delivered a technical session on RAG architectures and vector databases, featuring a live implementation demo of semantic retrieval with ChromaDB.",
-      image: "/covers/talk-rag-pune.svg",
-      tags: ["RAG", "Vector DBs", "Live Demo"],
+        "Delivered a talk at an OpenAI community workshop on turning AI-powered prototypes into scalable products, demonstrating a research-to-content assistant through a practical use case.",
+      image: "/covers/openai.jpg",
+      tags: ["CrewAI", "Multi-Agent Systems", "Prototype to Product",],
     },
     {
-      title: "AWS Student Community Day PIET",
-      date: "Panipat",
+      title: "AWS re:Invent Watch & Build Party — Jaipur",
+      date: "05-Dec-2026",
       description:
-        "Presented on GenAI model selection strategies—comparing Amazon Bedrock managed models, open-source models, and Qwen for production workloads.",
-      image: "/covers/talk-genai-piet.svg",
-      tags: ["Amazon Bedrock", "GenAI", "Qwen"],
+        "Delivered a technical session at the AWS re:Invent Watch & Build Party in Jaipur, engaging 200+ attendees and sharing practical insights into AWS and cloud technologies.",
+      image: "/covers/reinvent.jpg",
+      tags: ["Re:Invent 2026", "AWS", "Technical Session"],
     },
     {
       title: "AWS Student Community Day Dehradun",
-      date: "Lightning Talk",
+      date: "31-Oct-2026",
       description:
         "Delivered a lightning talk with Pritish Anand sharing lessons on cloud learning paths and scaling student-led builder ecosystems.",
-      image: "/covers/talk-dehradun.svg",
+      image: "/covers/SCDGEU.jpeg",
       tags: ["AWS", "Lightning Talk", "Community"],
     },
     {
+      title: "AWS Student Community Day PIET",
+      date: "11-Sept-2026",
+      description:
+        "Presented on GenAI model selection strategies—comparing Amazon Bedrock managed models, open-source models, and Qwen for production workloads.",
+      image: "/covers/PIET.jpeg",
+      tags: ["Amazon Bedrock", "GenAI", "Qwen"],
+    },
+    {
       title: "AWS Community Day Rajasthan 2026",
-      date: "Nov 2025 — Mar 2026",
+      date: "29-Feb-2026",
       description:
-        "Co-organized a regional AWS conference hosting 480+ attendees and 12 speakers with AWS User Group Jaipur, 3+ partner communities, and 10–12 volunteers.",
-      image: "/covers/event-acd-rajasthan.svg",
-      tags: ["480+ Attendees", "12 Speakers", "Conference"],
+        "Co-organized a regional AWS conference hosting 500+ attendees and 12 speakers with AWS User Group Jaipur, 3+ partner communities, 2 Sponsers and 10–12 volunteers.",
+      image: "/covers/acd26.avif",
+      tags: ["500+ Attendees", "12 Speakers", "Conference", "AWS"],
+    },
+     {
+      title: "Build Club Pune",
+      date: "14-Sept-2025",
+      description:
+        "Delivered a technical session on RAG architectures and vector databases, featuring a live implementation demo of semantic retrieval with ChromaDB.",
+      image: "/covers/buildclubpune.jpeg",
+      tags: ["RAG", "Vector DBs", "Live Demo"],
     },
     {
-      title: "AWS Student Builder Group — Top 10 Global",
-      date: "2025 — 2026",
+      title: "Game On: Build a Game with Python X Amazon Q",
+      date: "16-June-2025",
       description:
-        "Led an AWS Student Builder Group event recognized among the Top 10 events globally while scaling the community to 2,300+ members across 15+ events.",
-      image: "/covers/event-sbg-global.svg",
-      tags: ["Top 10 Global", "2,300+ Members", "AWS SBG"],
+        "Conducted an online hands-on workshop on building playable games using Python and Amazon Q Developer, introducing beginners to AI-assisted coding and game development.",
+      image: "/covers/game on.avif",
+      tags: ["Workshop", "Amazon Q", "Python", "Game Building"],
     },
     {
-      title: "Global SBGL Showcase",
-      date: "Recognition",
+      title: "Future Tech Leaders: Making an Impact Early",
+      date: "26-Mar-2025",
       description:
-        "Recognized by AWS Global Product Marketing Leader Lindsey Erlick for community impact, session leadership, and presentations at global SBGL meetings.",
-      image: "/covers/event-sbgl-recognition.svg",
-      tags: ["Global SBGL", "AWS", "Leadership"],
+        "Shared the stage with Aditi Sawhney from AWS, engaging 180+ attendees in discussions on personal branding, career growth, and the importance of non-technical skills in tech.",
+      image: "/covers/aditi.jpeg",
+      tags: ["Personal Branding", "Career Growth", "Leadership"],
     },
   ] satisfies SpeakingEvent[],
   footer: {
