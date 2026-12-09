@@ -31,7 +31,7 @@ function ScrambleBrand({ text }: { text: string }) {
         window.clearInterval(interval);
         setDisplay(text);
       }
-    }, 35);
+    }, 48);
 
     return () => window.clearInterval(interval);
   }, [text]);

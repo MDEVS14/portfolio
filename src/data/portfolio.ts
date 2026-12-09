@@ -45,6 +45,21 @@ export interface CertificationItem {
   credentialUrl?: string;
 }
 
+export interface BadgeChip {
+  label: string;
+  url: string;
+}
+
+export interface BadgeGroup {
+  name: string;
+  issuer: string;
+  period: string;
+  summary: string;
+  profileUrl?: string;
+  collapsible?: boolean;
+  badges: BadgeChip[];
+}
+
 export interface SpeakingEvent {
   title: string;
   date: string;
@@ -54,7 +69,7 @@ export interface SpeakingEvent {
 }
 
 export const portfolioData = {
-  brand: "Manvendra",
+  brand: "Manvendra Singh",
   name: "Manvendra Singh",
   subtitle: "Cloud | Community | Content ",
   availability: "Open to opportunities",
@@ -294,14 +309,113 @@ export const portfolioData = {
       meta: "Jaipur, India",
     },
   ] satisfies EducationItem[],
+
+
   certifications: [
     {
       name: "AWS Certified Cloud Practitioner (CLF-C02)",
       issuer: "Amazon Web Services (AWS)",
-      status: "Certified",
+      status: "Issued Jul 2025",
       meta: "Cloud Infrastructure & AWS Fundamentals",
+      credentialUrl:
+        "https://www.credly.com/badges/e7f9f474-99a2-4c23-8945-a86c9809e839",
+    },
+    {
+      name: "Google Cloud Computing Foundations Certificate",
+      issuer: "Google Cloud Skills Boost",
+      status: "Issued May 2025",
+      meta: "Cloud Computing, Infrastructure, Networking & Data/ML",
+      credentialUrl:
+        "https://www.credly.com/badges/175fc0d6-00c4-4e96-abff-9dcd6dfa84f0",
     },
   ] as CertificationItem[],
+  badgeGroups: [
+    {
+      name: "Google Cloud Skill Badges",
+      issuer: "Google Cloud Skills Boost",
+      period: "Oct 2023 · 9 Badges",
+      summary:
+        "Hands-on labs covering Cloud Foundations, Infrastructure, Networking, Data/ML/AI, and GenAI Prompt Engineering.",
+      profileUrl:
+        "https://www.cloudskillsboost.google/public_profiles/2814d463-41d2-4a5a-a091-bd814479fc92",
+      collapsible: true,
+      badges: [
+        {
+          label: "Data, ML & AI Tasks",
+          url: "https://www.cloudskillsboost.google/public_profiles/2814d463-41d2-4a5a-a091-bd814479fc92/badges/5863985",
+        },
+        {
+          label: "Build & Secure Networks",
+          url: "https://www.cloudskillsboost.google/public_profiles/2814d463-41d2-4a5a-a091-bd814479fc92/badges/5863915",
+        },
+        {
+          label: "Infrastructure Tasks",
+          url: "https://www.cloudskillsboost.google/public_profiles/2814d463-41d2-4a5a-a091-bd814479fc92/badges/5863781",
+        },
+        {
+          label: "Manage Cloud Resources",
+          url: "https://www.cloudskillsboost.google/public_profiles/2814d463-41d2-4a5a-a091-bd814479fc92/badges/5863581",
+        },
+        {
+          label: "Foundations: Data, ML & AI",
+          url: "https://www.cloudskillsboost.google/public_profiles/2814d463-41d2-4a5a-a091-bd814479fc92/badges/5863385",
+        },
+        {
+          label: "Foundations: Networking",
+          url: "https://www.cloudskillsboost.google/public_profiles/2814d463-41d2-4a5a-a091-bd814479fc92/badges/5862445",
+        },
+        {
+          label: "GenAI: Prompt Engineering",
+          url: "https://www.cloudskillsboost.google/public_profiles/2814d463-41d2-4a5a-a091-bd814479fc92/badges/5849164",
+        },
+        {
+          label: "Foundations: Infrastructure",
+          url: "https://www.cloudskillsboost.google/public_profiles/2814d463-41d2-4a5a-a091-bd814479fc92/badges/5862369",
+        },
+        {
+          label: "Cloud Computing Fundamentals",
+          url: "https://www.cloudskillsboost.google/public_profiles/2814d463-41d2-4a5a-a091-bd814479fc92/badges/5850931",
+        },
+      ],
+    },
+
+    {
+      name: "AWS Cloud Club Captain Progression",
+      issuer: "Amazon Web Services (AWS)",
+      period: "Mar 2025 — May 2026",
+      summary:
+        "6 milestone badges earned across community leadership, workshops, and student engagement.",
+      collapsible: false,
+      badges: [
+        {
+          label: "Diamond Level",
+          url: "https://www.credly.com/badges/62c70ec6-3c9f-4d26-a55d-20f3ce9d5bff",
+        },
+        {
+          label: "Platinum Level",
+          url: "https://www.credly.com/earner/earned/badge/2aad3a87-052f-485a-939f-352132a16df6",
+        },
+        {
+          label: "Gold Level",
+          url: "https://www.credly.com/badges/ca006a2f-aa2f-467a-b7c5-7a210e9a8aad",
+        },
+        {
+          label: "Silver Level",
+          url: "https://www.credly.com/badges/04dddab5-8f52-484b-994a-7563dbddf18f",
+        },
+        {
+          label: "Bronze Level",
+          url: "https://www.credly.com/badges/564ddbc5-f526-4b7b-9a76-4b22f7a22782",
+        },
+        {
+          label: "Captain",
+          url: "https://www.credly.com/badges/f4a577e2-5b8c-478a-ab7d-fdeed1bb1c68",
+        },
+      ],
+    },
+
+  ] as BadgeGroup[],
+
   quote: {
     text: "The best way to predict the future is to build it.",
     author: "ALAN KAY",
