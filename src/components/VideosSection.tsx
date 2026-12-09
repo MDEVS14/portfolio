@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { portfolioData, type VideoItem } from "@/data/portfolio";
 import { ExternalLinkIcon, YoutubeIcon } from "./icons";
+import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
 
 function VideoCardBody({ video }: { video: VideoItem }) {
@@ -47,23 +48,24 @@ export function VideosSection() {
       <SectionHeader title="Videos" />
       <div className="screen-line-after border-x border-edge p-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {portfolioData.videos.map((video) =>
-            video.external ? (
-              <a
-                key={video.title}
-                href={video.href}
-                target="_blank"
-                rel="noreferrer"
-                className={cardClass}
-              >
-                <VideoCardBody video={video} />
-              </a>
-            ) : (
-              <Link key={video.title} href={video.href} className={cardClass}>
-                <VideoCardBody video={video} />
-              </Link>
-            )
-          )}
+          {portfolioData.videos.map((video, idx) => (
+            <Reveal key={video.title} delay={idx * 90} className="h-full">
+              {video.external ? (
+                <a
+                  href={video.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={cardClass}
+                >
+                  <VideoCardBody video={video} />
+                </a>
+              ) : (
+                <Link href={video.href} className={cardClass}>
+                  <VideoCardBody video={video} />
+                </Link>
+              )}
+            </Reveal>
+          ))}
         </div>
 
         <div className="mt-4 flex justify-center">

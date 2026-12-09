@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { portfolioData } from "@/data/portfolio";
+import { ContactModal } from "./ContactModal";
 import {
   BookOpenIcon,
   ExternalLinkIcon,
@@ -11,6 +15,7 @@ import {
   XIcon,
   YoutubeSocialIcon,
 } from "./icons";
+import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
 
 type SocialIconType =
@@ -42,10 +47,13 @@ function SocialIcon({ type }: { type: SocialIconType }) {
 }
 
 export function AboutSection() {
+  const [contactOpen, setContactOpen] = useState(false);
+
   return (
     <section>
       <SectionHeader title="About" />
       <div className="screen-line-after border-x border-edge p-4">
+        <Reveal>
         <div className="max-w-none font-mono text-sm leading-relaxed text-foreground">
           <ul className="list-disc space-y-2 pl-5">
             {portfolioData.aboutBullets.map((bullet, idx) => (
@@ -57,6 +65,21 @@ export function AboutSection() {
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-4 rounded-full border border-edge px-4 py-2">
             {portfolioData.socials.map((social) => {
+              const iconType = social.icon as SocialIconType;
+              if (iconType === "mail") {
+                return (
+                  <button
+                    key={social.label}
+                    type="button"
+                    onClick={() => setContactOpen(true)}
+                    aria-label={social.label}
+                    title="Send a message"
+                    className="cursor-pointer text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <SocialIcon type={iconType} />
+                  </button>
+                );
+              }
               const isInternal = social.href.startsWith("/");
               if (isInternal) {
                 return (
@@ -67,7 +90,7 @@ export function AboutSection() {
                     title={social.label}
                     className="text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <SocialIcon type={social.icon} />
+                    <SocialIcon type={iconType} />
                   </Link>
                 );
               }
@@ -75,19 +98,26 @@ export function AboutSection() {
                 <a
                   key={social.label}
                   href={social.href}
-                  target={social.href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={
-                    social.href.startsWith("mailto:") ? undefined : "noreferrer"
-                  }
+                  target="_blank"
+                  rel="noreferrer"
                   aria-label={social.label}
                   title={social.label}
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  <SocialIcon type={social.icon} />
+                  <SocialIcon type={iconType} />
                 </a>
               );
             })}
           </div>
+
+          <button
+            type="button"
+            onClick={() => setContactOpen(true)}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-edge px-4 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-zinc-50 hover:text-foreground dark:hover:bg-zinc-900/50"
+          >
+            <MailIcon />
+            <span>Message</span>
+          </button>
 
           <a
             href={portfolioData.blogUrl}
@@ -100,7 +130,10 @@ export function AboutSection() {
             <ExternalLinkIcon className="size-3" />
           </a>
         </div>
+        </Reveal>
       </div>
+
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </section>
   );
 }

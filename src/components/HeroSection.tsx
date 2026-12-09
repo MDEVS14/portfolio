@@ -1,14 +1,11 @@
 import { portfolioData } from "@/data/portfolio";
+import { DotMatrixBanner } from "./DotMatrixBanner";
 import { VerifiedBadge } from "./icons";
 
 export function HeroSection() {
   return (
     <section>
-      <div className="border-x border-edge">
-        <div className="overflow-hidden p-5">
-          <div className="h-full min-h-[70px] w-full bg-[radial-gradient(color-mix(in_oklab,var(--muted-foreground)_45%,transparent)_1px,transparent_0)] bg-[length:10px_10px] bg-center [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)] sm:min-h-[110px]" />
-        </div>
-      </div>
+      <DotMatrixBanner />
 
       <div className="screen-line-after flex border-x border-edge">
         <div className="w-[35%] shrink-0 p-2 sm:w-auto sm:p-5">
@@ -33,7 +30,10 @@ export function HeroSection() {
             {portfolioData.subtitle}
           </p>
           <span className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-            <span className="size-2 rounded-full bg-green-500" />
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-green-500" />
+            </span>
             <span>{portfolioData.availability}</span>
           </span>
         </div>

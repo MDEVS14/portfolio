@@ -1,5 +1,6 @@
 import { portfolioData } from "@/data/portfolio";
 import { ExternalLinkIcon, GithubIcon } from "./icons";
+import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
 
 export function ProjectsSection() {
@@ -8,9 +9,9 @@ export function ProjectsSection() {
       <SectionHeader title="What I've Shipped" />
       <div className="screen-line-after border-x border-edge p-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {portfolioData.projects.map((project) => (
+          {portfolioData.projects.map((project, idx) => (
+            <Reveal key={project.title} delay={idx * 90} className="h-full">
             <div
-              key={project.title}
               className="group/card flex h-full flex-col gap-2 overflow-hidden rounded-xl border border-dashed border-edge bg-background/50 p-3 shadow-xs transition-all hover:bg-zinc-50 dark:hover:bg-zinc-900/50"
             >
               <div className="overflow-hidden rounded-lg">
@@ -64,6 +65,7 @@ export function ProjectsSection() {
                 </a>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
       </div>
