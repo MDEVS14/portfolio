@@ -5,7 +5,7 @@ import { SectionHeader } from "./SectionHeader";
 
 export function ProjectsSection() {
   return (
-    <section>
+    <section id="projects" className="scroll-mt-20">
       <SectionHeader title="What I've Shipped" />
       <div className="screen-line-after border-x border-edge p-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

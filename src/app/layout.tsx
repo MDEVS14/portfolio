@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, VT323 } from "next/font/google";
+import { CommandPalette } from "@/components/CommandPalette";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -58,6 +59,7 @@ export default function RootLayout({
       <body className="antialiased">
         <StarfieldBackground />
         <ScrollProgress />
+        <CommandPalette />
         <div className="relative z-10 min-h-screen overflow-x-clip bg-transparent text-foreground">
           <main className="mx-auto max-w-3xl px-3 sm:px-2">
             <Navbar />

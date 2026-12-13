@@ -72,19 +72,20 @@ export const portfolioData = {
   brand: "Manvendra Singh",
   name: "Manvendra Singh",
   subtitle: "Cloud | Community | Content ",
-  availability: "Open to opportunities",
+  availability: "Open to Cloud & DevRel roles",
   location: "Jaipur, India",
   email: "manvendrasingh14.dev@gmail.com",
   youtubeChannelUrl: "https://www.youtube.com/@Manvendra.Singh-Dev",
   blogUrl: "https://linktr.ee/manvendrasingh14.dev",
+  resumeUrl: "/Manvendra_Singh_Resume.pdf",
   avatar: "/highresme.jpeg",
   aboutBullets: [
     " Community at heart. I love building developer communities and making cloud accessible and hands-on — especially for students and early learners.",
   ],
 
-  
-  
-  
+
+
+
   socials: [
     {
       label: "GitHub",
@@ -96,7 +97,7 @@ export const portfolioData = {
       href: "https://www.linkedin.com/in/manvendra-singh%F0%9F%A5%91-509836222/",
       icon: "linkedin" as const,
     },
-    
+
     {
       label: "YouTube",
       href: "https://www.youtube.com/@Manvendra.Singh-Dev",
@@ -111,6 +112,11 @@ export const portfolioData = {
       label: "Instagram",
       href: "https://www.instagram.com/manvendra.singh.dev/",
       icon: "instagram" as const,
+    },
+    {
+      label: "Email",
+      href: "mailto:manvendrasingh14.dev@gmail.com",
+      icon: "mail" as const,
     },
 
 
@@ -151,10 +157,10 @@ export const portfolioData = {
       githubUrl: "https://github.com/MDEVS14/AI-Blog-Writing-Crew",
     },
   ] as ProjectItem[],
-  
-  
-  
-  
+
+
+
+
   videos: [
     {
       title: "A CANDID TAKE ON COMMUNITY WITH HIMANSHU SANGSHETTI",
@@ -162,7 +168,7 @@ export const portfolioData = {
         "A candid conversation with Himanshu on developer communities, overcoming introversion, building in public, finding opportunities, and navigating an early career in tech.",
       thumbnail: "/covers/Himanshu.jpg",
       tags: ["Tech Meetups", "Building in Public", "Continuous Learning", "Agents"],
-      href: "/speaking",
+      href: "https://www.youtube.com/@Manvendra.Singh-Dev",
       ctaLabel: "Watch on YouTube",
       external: true,
     },
@@ -172,14 +178,14 @@ export const portfolioData = {
         "From teaching Physics to earning 15 AWS certifications, Pritesh Anand shares his cloud journey, career setbacks, learning strategies, and lessons from the AWS community.",
       thumbnail: "/covers/pritish.jpg",
       tags: ["AWS", "Certificates", "Golden Jacket", "AWS Re:Invent"],
-      href: "/speaking",
+      href: "https://www.youtube.com/watch?v=oO4mWtkvFeY&t=1s",
       ctaLabel: "Watch on YouTube",
       external: true,
     },
     {
       title: "INSDIE A 2 MILLION STUDENT DEVELOPER COMMUNITY",
       description:
-      "A conversation with Praful Bagai (Head of DevRel for India & South-East Asia) on building successful developer communities, empathy in DevRel, and why India's developer ecosystem is thriving.",
+        "A conversation with Praful Bagai (Head of DevRel for India & South-East Asia) on building successful developer communities, empathy in DevRel, and why India's developer ecosystem is thriving.",
       thumbnail: "/covers/praful.jpg",
       tags: ["Developer Community", "AWS", "Empathy", "SBGL"],
       href: "https://youtu.be/QaRPdTuiNLw?si=RAZie6C1_wzPdUZE",
@@ -198,8 +204,8 @@ export const portfolioData = {
     },
 
 
-  
-  
+
+
   ] satisfies VideoItem[],
   experiences: [
     {
@@ -212,7 +218,7 @@ export const portfolioData = {
       ],
       tags: ["DevRel", "Public Speaking", "Community", "Content Creation"],
     },
-    
+
     {
       company: "Amazon Web Services (AWS)",
       role: "AWS Student Builder Campus Leader (SBCL)",
@@ -463,7 +469,7 @@ export const portfolioData = {
       image: "/covers/acd26.avif",
       tags: ["500+ Attendees", "12 Speakers", "Conference", "AWS"],
     },
-     {
+    {
       title: "Build Club Pune",
       date: "14-Sept-2025",
       description:

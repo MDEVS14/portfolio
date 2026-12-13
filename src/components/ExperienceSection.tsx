@@ -90,7 +90,7 @@ export function ExperienceSection() {
   const totalCount = portfolioData.experiences.length;
 
   return (
-    <section>
+    <section id="experience" className="scroll-mt-20">
       <SectionHeader title="Experience" />
       <div className="screen-line-after border-x border-edge p-5 sm:p-6">
         <div ref={containerRef} className="relative w-full space-y-12 font-sans">

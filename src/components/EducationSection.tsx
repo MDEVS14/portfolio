@@ -4,7 +4,7 @@ import { SectionHeader } from "./SectionHeader";
 
 export function EducationSection() {
   return (
-    <section>
+    <section id="education" className="scroll-mt-20">
       <SectionHeader title="Education" />
       <div className="border-x border-edge">
         {portfolioData.education.map((edu, idx) => (

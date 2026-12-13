@@ -7,6 +7,7 @@ import { ContactModal } from "./ContactModal";
 import {
   BookOpenIcon,
   ExternalLinkIcon,
+  FileTextIcon,
   GithubIcon,
   InstagramIcon,
   LinkedinIcon,
@@ -50,7 +51,7 @@ export function AboutSection() {
   const [contactOpen, setContactOpen] = useState(false);
 
   return (
-    <section>
+    <section id="about" className="scroll-mt-20">
       <SectionHeader title="About" />
       <div className="screen-line-after border-x border-edge p-4">
         <Reveal>
@@ -110,14 +111,16 @@ export function AboutSection() {
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setContactOpen(true)}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-edge px-4 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-zinc-50 hover:text-foreground dark:hover:bg-zinc-900/50"
+          <a
+            href={portfolioData.resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-edge px-4 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-zinc-50 hover:text-foreground dark:hover:bg-zinc-900/50"
           >
-            <MailIcon />
-            <span>Message</span>
-          </button>
+            <FileTextIcon />
+            <span>Resume</span>
+            <ExternalLinkIcon className="size-3" />
+          </a>
 
           <a
             href={portfolioData.blogUrl}

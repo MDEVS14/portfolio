@@ -73,7 +73,7 @@ function BadgeGroupRow({ group }: { group: BadgeGroup }) {
 
 export function CertificationsSection() {
   return (
-    <section>
+    <section id="certifications" className="scroll-mt-20">
       <SectionHeader title="Certifications & Badges" />
       <div className="border-x border-edge">
         {portfolioData.certifications.map((cert, idx) => (

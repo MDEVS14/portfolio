@@ -94,7 +94,19 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center">
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent("open-command-palette"))
+            }
+            aria-label="Open command palette"
+            title="Command Palette (⌘K)"
+            className="hidden cursor-pointer items-center gap-1 rounded-md border border-edge px-2 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-zinc-100 hover:text-foreground sm:inline-flex dark:hover:bg-zinc-800"
+          >
+            <span>⌘K</span>
+          </button>
+
           <button
             type="button"
             onClick={toggleTheme}
