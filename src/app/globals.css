@@ -4,22 +4,22 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: #192130;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #192130;
   --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
+  --popover-foreground: #192130;
   --primary: #171717;
   --primary-foreground: #fafafa;
-  --secondary: #f5f5f5;
+  --secondary: #eff2f6;
   --secondary-foreground: #171717;
-  --muted: #f5f5f5;
-  --muted-foreground: #71717a;
-  --accent: #f5f5f5;
+  --muted: #eff2f6;
+  --muted-foreground: #515d70;
+  --accent: #eff2f6;
   --accent-foreground: #171717;
   --destructive: #e40014;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
+  --border: #dfe4eb;
+  --input: #dfe4eb;
   --ring: #a1a1a1;
   --radius: 0.625rem;
 }
@@ -78,6 +78,33 @@ body {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+:root:not(.dark) body {
+  background-color: #f6f8fb;
+}
+
+:root:not(.dark) main {
+  background: rgb(255 255 255 / 45%) content-box;
+}
+
+@media (min-width: 56rem) {
+  :root:not(.dark) main {
+    background-color: rgb(255 255 255 / 82%);
+  }
+}
+
+.banner-glow {
+  box-shadow:
+    0 3px 8px rgb(25 33 48 / 7%),
+    0 0 18px rgba(var(--banner-glow), 0.13),
+    0 0 38px rgba(var(--banner-accent), 0.08);
+}
+
+.dark .banner-glow {
+  box-shadow:
+    0 0 20px rgba(var(--banner-glow), 0.22),
+    0 0 54px rgba(var(--banner-accent), 0.14);
 }
 
 .font-pixel {

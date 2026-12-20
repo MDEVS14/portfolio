@@ -3,6 +3,7 @@ import { CertificationsSection } from "@/components/CertificationsSection";
 import { EducationSection } from "@/components/EducationSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { HatchedSpacer } from "@/components/HatchedSpacer";
+import { FeaturedSpeaking, Impact, Writing } from "@/components/HomeHighlights";
 import { HeroSection } from "@/components/HeroSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { QuoteSection } from "@/components/QuoteSection";
@@ -15,8 +16,13 @@ export default function Home() {
       <HeroSection />
       <HatchedSpacer />
       <AboutSection />
+      <Impact />
       <HatchedSpacer />
       <ProjectsSection />
+      <HatchedSpacer />
+      <FeaturedSpeaking />
+      <HatchedSpacer />
+      <Writing />
       <HatchedSpacer />
       <VideosSection />
       <HatchedSpacer />

@@ -1,3 +1,4 @@
+import { CrewPressWarmup } from "./CrewPressWarmup";
 import { portfolioData } from "@/data/portfolio";
 import { ExternalLinkIcon, GithubIcon } from "./icons";
 import { Reveal } from "./Reveal";
@@ -6,6 +7,7 @@ import { SectionHeader } from "./SectionHeader";
 export function ProjectsSection() {
   return (
     <section id="projects" className="scroll-mt-20">
+      <CrewPressWarmup />
       <SectionHeader title="What I've Shipped" />
       <div className="screen-line-after border-x border-edge p-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

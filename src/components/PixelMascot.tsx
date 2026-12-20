@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type CatMood = "idle" | "blink" | "heart" | "star";
+type CatMood = "idle" | "blink" | "heart" | "cloud";
 
 const QUIPS = [
-  "mew! click the stars ✦",
+  "mew! catch a petal 🌸",
   "*purrs in python*",
   "fueled by coffee ☕",
   "2,300+ builders strong",
@@ -137,7 +137,7 @@ export function PixelMascot() {
 
   const handleClick = () => {
     setHopping(true);
-    setMood(Math.random() > 0.5 ? "heart" : "star");
+    setMood(Math.random() > 0.5 ? "heart" : "cloud");
     setQuipIndex((prev) => (prev + 1) % QUIPS.length);
     setShowBubble(true);
 
@@ -215,7 +215,7 @@ export function PixelMascot() {
                 transform: facing === "left" ? "scaleX(-1)" : "scaleX(1)",
               }}
             >
-              {/* Floating heart / star above head when clicked */}
+              {/* Floating heart / cloud above head when clicked */}
               {mood === "heart" && (
                 <>
                   <rect x="7" y="0" width="1" height="1" fill="#f43f5e" />
@@ -225,10 +225,11 @@ export function PixelMascot() {
                   <rect x="8" y="3" width="1" height="1" fill="#f43f5e" />
                 </>
               )}
-              {mood === "star" && (
+              {mood === "cloud" && (
                 <>
-                  <rect x="8" y="0" width="1" height="3" fill="#00a5ef" />
-                  <rect x="7" y="1" width="3" height="1" fill="#00a5ef" />
+                  <rect x="7" y="0" width="2" height="1" fill="#00a5ef" />
+                  <rect x="6" y="1" width="4" height="1" fill="#00a5ef" />
+                  <rect x="5" y="2" width="6" height="1" fill="#00a5ef" />
                 </>
               )}
 

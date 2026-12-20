@@ -4,7 +4,7 @@ import { CommandPalette } from "@/components/CommandPalette";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { StarfieldBackground } from "@/components/StarfieldBackground";
+import { CloudMeshBackground } from "@/components/CloudMeshBackground";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -57,7 +57,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="antialiased">
-        <StarfieldBackground />
+        <CloudMeshBackground />
         <ScrollProgress />
         <CommandPalette />
         <div className="relative z-10 min-h-screen overflow-x-clip bg-transparent text-foreground">

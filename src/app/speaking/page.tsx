@@ -37,7 +37,7 @@ export default function SpeakingPage() {
                 <img
                   src={event.image}
                   alt={event.title}
-                  className="aspect-video w-full rounded-lg object-cover transition-transform group-hover/card:scale-[1.02]"
+                  className={`aspect-video w-full rounded-lg object-cover transition-transform ${event.imageClassName ?? "group-hover/card:scale-[1.02]"}`}
                 />
               </div>
 

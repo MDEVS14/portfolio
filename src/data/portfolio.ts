@@ -61,6 +61,8 @@ export interface BadgeGroup {
 }
 
 export interface SpeakingEvent {
+  featured?: boolean;
+  imageClassName?: string;
   title: string;
   date: string;
   description: string;
@@ -71,7 +73,7 @@ export interface SpeakingEvent {
 export const portfolioData = {
   brand: "Manvendra Singh",
   name: "Manvendra Singh",
-  subtitle: "Cloud | Community | Content ",
+  subtitle: "Cloud | Community | Content",
   availability: "Open to Cloud & DevRel roles",
   location: "Jaipur, India",
   email: "manvendrasingh14.dev@gmail.com",
@@ -79,6 +81,18 @@ export const portfolioData = {
   blogUrl: "https://linktr.ee/manvendrasingh14.dev",
   resumeUrl: "/Manvendra_Singh_Resume.pdf",
   avatar: "/highresme.jpeg",
+  impact: [
+    { value: "2,500+", label: "Community members" },
+    { value: "20+", label: "Events organized" },
+    { value: "25+", label: "Articles published" },
+    { value: "10+", label: "Technical talks" },
+  ],
+  // Add a banner path and article URL to activate each writing card.
+  writing: [
+    { title: "Why Developers Are The Most Miserable People On Earth.", banner: "/covers/blog1.png", href: "https://rel-in-dev.hashnode.dev/why-developers-are-the-most-miserable-people-on-earth" },
+    { title: "The Speaker Playbook", banner: "/covers/2.png", href: "https://rel-in-dev.hashnode.dev/the-speaker-s-playbook-proven-techniques-to-engage-any-audience" },
+    { title: "The Blackout Season of the Internet: 2025", banner: "/covers/3.png", href: "https://cloud-club.hashnode.dev/the-blackout-season-of-the-internet-2025" },
+  ],
   aboutBullets: [
     " Community at heart. I love building developer communities and making cloud accessible and hands-on — especially for students and early learners.",
   ],
@@ -124,36 +138,21 @@ export const portfolioData = {
   ],
   projects: [
     {
-      title: "project 1 ",
-      description:
-        "Multi-agent editorial pipeline with four specialized agents for research, blog drafting, editorial refinement, and social content generation—streamed via a FastAPI SSE backend and Next.js web studio.",
-      image: "/covers/ai-blog-crew.svg",
-      tags: ["CrewAI", "FastAPI", "Next.js", "Groq", "SSE"],
-      githubUrl: "https://github.com/MDEVS14/AI-Blog-Writing-Crew",
-    },
-    {
       title: "Conversational RAG Knowledge Assistant",
       description:
-        "Conversational RAG chatbot with document ingestion, chunking, and semantic vector retrieval via ChromaDB and Hugging Face embeddings. Demonstrated live at Builder Club Pune.",
+        "Conversational RAG chatbot with document ingestion, chunking, and semantic vector retrieval via ChromaDB and Hugging Face embeddings. Demonstrated live at Build Club Pune.",
       image: "/covers/rag-assistant.svg",
       tags: ["Python", "LangChain", "ChromaDB", "Hugging Face", "Groq", "Gradio"],
       githubUrl:
         "https://github.com/manvendra1406/conversational-rag-knowledge-assistant",
     },
     {
-      title: "project 2 rew",
-      description:
-        "Multi-agent editorial pipeline with four specialized agents for research, blog drafting, editorial refinement, and social content generation—streamed via a FastAPI SSE backend and Next.js web studio.",
-      image: "/covers/ai-blog-crew.svg",
-      tags: ["CrewAI", "FastAPI", "Next.js", "Groq", "SSE"],
-      githubUrl: "https://github.com/MDEVS14/AI-Blog-Writing-Crew",
-    },
-    {
       title: "AI Blog Writing Crew",
       description:
         "Multi-agent editorial pipeline with four specialized agents for research, blog drafting, editorial refinement, and social content generation—streamed via a FastAPI SSE backend and Next.js web studio.",
-      image: "/covers/ai-blog-crew.svg",
+      image: "/covers/blogwritingcrew.png",
       tags: ["CrewAI", "FastAPI", "Next.js", "Groq", "SSE"],
+      liveUrl: "https://frontend-next-work4.vercel.app",
       githubUrl: "https://github.com/MDEVS14/AI-Blog-Writing-Crew",
     },
   ] as ProjectItem[],
@@ -183,7 +182,7 @@ export const portfolioData = {
       external: true,
     },
     {
-      title: "INSDIE A 2 MILLION STUDENT DEVELOPER COMMUNITY",
+      title: "INSIDE A 2 MILLION STUDENT DEVELOPER COMMUNITY",
       description:
         "A conversation with Praful Bagai (Head of DevRel for India & South-East Asia) on building successful developer communities, empathy in DevRel, and why India's developer ecosystem is thriving.",
       thumbnail: "/covers/praful.jpg",
@@ -193,7 +192,7 @@ export const portfolioData = {
       external: true,
     },
     {
-      title: "EVERYTHING ABOUT PLATFROM ADVOCACY WITH PRATEEK MAHALLE",
+      title: "EVERYTHING ABOUT PLATFORM ADVOCACY WITH PRATEEK MAHALLE",
       description:
         "We dive into what it's actually like working at the intersection of Developer Relations, Platform Engineering, and SRE, and discuss how AI is changing the way modern infrastructure teams operate.",
       thumbnail: "/covers/Pratik.jpg",
@@ -208,6 +207,17 @@ export const portfolioData = {
 
   ] satisfies VideoItem[],
   experiences: [
+    {
+      company: "Better",
+      role: "Associate Technical Content Writer",
+      period: "Remote | 21.2026 — Present",
+      bullets: [
+        "Create content across LinkedIn, X, newsletters, and blogs, translating complex technology and startup topics into clear, engaging narratives.",
+        "Research, write, and refine audience-focused content with an emphasis on storytelling, editorial quality, and brand voice.",
+      ],
+      tags: ["Content Strategy", "Technical Writing", "Storytelling", "Editorial and Research"],
+    },
+    
     {
       company: "Rel-In-Dev",
       role: "Founder & Host",
@@ -423,12 +433,21 @@ export const portfolioData = {
   ] as BadgeGroup[],
 
   quote: {
-    text: "The best way to predict the future is to build it.",
+    text: "The best way to predict the future is to build it",
     author: "ALAN KAY",
   },
   speakingIntro:
     "Talks, live technical demos, and regional AWS community events I've led and co-organized — helping builders ship cloud and AI applications.",
   speakingEvents: [
+    {
+      title: "Brew and Build: Jaipur's First",
+      featured: true,
+      date: "13-Dec-2026",
+      description:
+        "Delivered a talk at Jaipur's first Build & Brew meetup on agent harnesses, demonstrating through a live demo how they enable reliable and production-ready AI agents.",
+      image: "/covers/B&B1.png",
+      tags: ["CrewAI", "Multi-Agent Systems", "Prototype to Product",],
+    },
     {
       title: "OpenAI Talk: From Prototype to Product",
       date: "09-Dec-2026",
@@ -457,15 +476,17 @@ export const portfolioData = {
       title: "AWS Student Community Day PIET",
       date: "11-Sept-2026",
       description:
-        "Presented on GenAI model selection strategies—comparing Amazon Bedrock managed models, open-source models, and Qwen for production workloads.",
+        "Presented with Hardik Bandhiya on GenAI model selection strategies—comparing Amazon Bedrock managed models, open-source models, and Qwen for production workloads.",
       image: "/covers/PIET.jpeg",
+      imageClassName: "object-[50%_44%] group-hover/card:scale-[1.02]",
       tags: ["Amazon Bedrock", "GenAI", "Qwen"],
     },
     {
       title: "AWS Community Day Rajasthan 2026",
-      date: "29-Feb-2026",
+      featured: true,
+      date: "Feb 2026",
       description:
-        "Co-organized a regional AWS conference hosting 500+ attendees and 12 speakers with AWS User Group Jaipur, 3+ partner communities, 2 Sponsers and 10–12 volunteers.",
+        "Co-organized a regional AWS conference hosting 500+ attendees and 12 speakers with AWS User Group Jaipur, 3+ partner communities, 2 sponsors and 10–12 volunteers.",
       image: "/covers/acd26.avif",
       tags: ["500+ Attendees", "12 Speakers", "Conference", "AWS"],
     },
@@ -475,6 +496,7 @@ export const portfolioData = {
       description:
         "Delivered a technical session on RAG architectures and vector databases, featuring a live implementation demo of semantic retrieval with ChromaDB.",
       image: "/covers/buildclubpune.jpeg",
+      imageClassName: "object-[50%_86%] origin-left scale-[1.24] brightness-125 group-hover/card:scale-[1.26]",
       tags: ["RAG", "Vector DBs", "Live Demo"],
     },
     {
