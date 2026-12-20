@@ -461,7 +461,7 @@ export const portfolioData = {
       date: "05-Dec-2026",
       description:
         "Delivered a technical session at the AWS re:Invent Watch & Build Party in Jaipur, engaging 200+ attendees and sharing practical insights into AWS and cloud technologies.",
-      image: "/covers/reinvent.jpg",
+      image: "/covers/reinvent.JPG",
       tags: ["Re:Invent 2026", "AWS", "Technical Session"],
     },
     {
